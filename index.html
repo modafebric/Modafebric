@@ -3,85 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODA FEBRIC | The New Era</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <title>MODA FEBRIC | Global Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
     <style>
-        :root { --main-bg: #000000; --accent: #ffffff; --glass: rgba(255, 255, 255, 0.05); }
-        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
-        body { background: var(--main-bg); color: var(--accent); font-family: 'Syncopate', sans-serif; overflow-x: hidden; }
+        :root { --bg: #000; --text: #fff; --accent: #c5a059; --card-bg: #111; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
 
-        /* Modern Cam Menü */
-        nav { position: fixed; top: 0; width: 100%; padding: 25px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass); }
-        .logo { font-size: 1.2rem; letter-spacing: 10px; font-weight: 700; }
-        .nav-links a { color: var(--accent); text-decoration: none; font-size: 10px; letter-spacing: 3px; margin-left: 30px; opacity: 0.5; transition: 0.5s; }
-        .nav-links a:hover { opacity: 1; text-shadow: 0 0 10px #fff; }
+        /* Navigasyon */
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(0,0,0,0.9); border-bottom: 1px solid #222; }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1.2rem; letter-spacing: 5px; color: var(--accent); cursor: pointer; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 11px; letter-spacing: 2px; opacity: 0.7; transition: 0.3s; }
+        .nav-links a:hover { opacity: 1; color: var(--accent); }
 
-        /* Agresif Hero Bölümü */
-        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
-        .hero-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; filter: grayscale(1); }
-        .hero-title { font-size: 12vw; line-height: 0.8; text-transform: uppercase; z-index: 1; pointer-events: none; text-align: center; }
-        .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; margin-top: 20px; z-index: 1; letter-spacing: 5px; opacity: 0.8; }
+        /* Ana Giriş (Hero) */
+        .hero { height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(to bottom, #111, #000); border-bottom: 1px solid #222; }
+        .hero h1 { font-family: 'Syncopate', sans-serif; font-size: 3rem; letter-spacing: 15px; margin-bottom: 10px; }
 
-        /* Yatay Kaydırma Koleksiyonu */
-        .scroller { padding: 100px 0; display: flex; gap: 50px; overflow-x: auto; padding-left: 50px; scrollbar-width: none; }
-        .scroller::-webkit-scrollbar { display: none; }
-        .card { min-width: 400px; height: 600px; background: var(--glass); position: relative; transition: 0.8s ease; border: 1px solid var(--glass); }
-        .card:hover { transform: translateY(-20px); border-color: rgba(255,255,255,0.3); }
-        .card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; filter: contrast(1.2); }
-        .card-label { position: absolute; bottom: 20px; left: 20px; font-size: 12px; letter-spacing: 5px; }
+        /* KATEGORİ SAYFALARI (Gizli-Açılır Yapı) */
+        .category-section { display: none; padding: 100px 50px; min-height: 100vh; animation: fadeIn 0.8s ease; }
+        .category-section.active { display: block; }
 
-        /* Büyük Vizyon Yazısı */
-        .vision-section { padding: 200px 50px; text-align: center; border-top: 1px solid var(--glass); }
-        .vision-text { font-size: 3rem; font-family: 'Playfair Display', serif; max-width: 900px; margin: 0 auto; line-height: 1.4; opacity: 0.9; }
+        .section-header { margin-bottom: 50px; border-left: 4px solid var(--accent); padding-left: 20px; }
+        .section-header h2 { font-family: 'Syncopate', sans-serif; font-size: 2rem; letter-spacing: 5px; }
 
-        footer { padding: 50px; border-top: 1px solid var(--glass); display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 2px; opacity: 0.4; }
-        
-        @media (max-width: 768px) {
-            .hero-title { font-size: 18vw; }
-            .card { min-width: 300px; height: 450px; }
-        }
+        /* Ürün Grid Sistemi */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: var(--card-bg); border: 1px solid #222; overflow: hidden; transition: 0.5s; position: relative; }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+        .product-img { width: 100%; height: 400px; object-fit: cover; opacity: 0.8; }
+        .product-info { padding: 20px; text-align: center; }
+        .product-info h3 { font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
+        .product-info p { color: var(--accent); font-weight: bold; }
+
+        /* Ana Sayfa Kategori Seçimi */
+        .main-menu { padding: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .menu-item { height: 250px; background: #111; display: flex; align-items: center; justify-content: center; border: 1px solid #222; cursor: pointer; transition: 0.4s; font-family: 'Syncopate', sans-serif; letter-spacing: 3px; font-size: 12px; }
+        .menu-item:hover { background: var(--accent); color: #000; font-weight: bold; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 768px) { .hero h1 { font-size: 1.5rem; } .main-menu { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">MODAFEBRIC</div>
+        <div class="logo" onclick="showHome()">MODA FEBRIC</div>
         <div class="nav-links">
-            <a href="#">SHOP</a>
-            <a href="#">ARCHIVE</a>
-            <a href="#">STORY</a>
+            <a href="javascript:void(0)" onclick="openCat('kadin')">KADIN</a>
+            <a href="javascript:void(0)" onclick="openCat('erkek')">ERKEK</a>
+            <a href="javascript:void(0)" onclick="openCat('cocuk')">ÇOCUK</a>
+            <a href="javascript:void(0)" onclick="openCat('bebek')">BEBEK</a>
         </div>
     </nav>
 
-    <section class="hero">
-        <img class="hero-video-bg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=2000" alt="Background">
-        <h1 class="hero-title">PURE<br>ELITE</h1>
-        <p class="hero-sub">The 2026 Consciousness</p>
+    <div id="home">
+        <section class="hero">
+            <h1>COLLECTIONS</h1>
+            <p style="letter-spacing: 5px; opacity: 0.5;">LÜKSÜN YENİ ADRESİ</p>
+        </section>
+
+        <div class="main-menu">
+            <div class="menu-item" onclick="openCat('kadin')">WOMAN</div>
+            <div class="menu-item" onclick="openCat('erkek')">MAN</div>
+            <div class="menu-item" onclick="openCat('cocuk')">KIDS</div>
+            <div class="menu-item" onclick="openCat('bebek')">BABY</div>
+        </div>
+    </div>
+
+    <section id="kadin" class="category-section">
+        <div class="section-header"><h2>WOMAN</h2><p>Premium Seçenekler</p></div>
+        <div class="product-grid">
+            <div class="product-card"><img class="product-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500"><div class="product-info"><h3>İPEK ELBİSE</h3><p>2.450 TL</p></div></div>
+            <div class="product-card"><img class="product-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500"><div class="product-info"><h3>MODERN CEKET</h3><p>3.100 TL</p></div></div>
+            <div class="product-card"><img class="product-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500"><div class="product-info"><h3>TASARIM PANTOLON</h3><p>1.800 TL</p></div></div>
+        </div>
     </section>
 
-    <section class="scroller">
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1539109132364-347751c18942?auto=format&fit=crop&q=80&w=1000" alt="Couture">
-            <div class="card-label">01 // COUTURE</div>
-        </div>
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1000" alt="Fabric">
-            <div class="card-label">02 // TEXTURE</div>
-        </div>
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000" alt="Minimal">
-            <div class="card-label">03 // MINIMAL</div>
+    <section id="erkek" class="category-section">
+        <div class="section-header"><h2>MAN</h2><p>Asalet ve Tarz</p></div>
+        <div class="product-grid">
+            <div class="product-card"><img class="product-img" src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=500"><div class="product-info"><h3>SLIM FIT TAKIM</h3><p>5.200 TL</p></div></div>
+            <div class="product-card"><img class="product-img" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500"><div class="product-info"><h3>KAŞMİR PALTO</h3><p>4.850 TL</p></div></div>
         </div>
     </section>
 
-    <section class="vision-section">
-        <p class="vision-text">"True fashion is the silent language of a powerful soul. We don't just create clothes; we define the aura of the modern era."</p>
-    </section>
+    <script>
+        function openCat(catId) {
+            // Tüm bölümleri gizle
+            document.getElementById('home').style.display = 'none';
+            var sections = document.getElementsByClassName('category-section');
+            for(var i=0; i<sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            // Seçilen bölümü göster
+            document.getElementById(catId).classList.add('active');
+            window.scrollTo(0,0);
+        }
 
-    <footer>
-        <div>© MODA FEBRIC GLOBAL HOLDINGS</div>
-        <div>INSTAGRAM / TWITTER / WHATSAPP</div>
-    </footer>
-
+        function showHome() {
+            document.getElementById('home').style.display = 'block';
+            var sections = document.getElementsByClassName('category-section');
+            for(var i=0; i<sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+        }
+    </script>
 </body>
 </html>
