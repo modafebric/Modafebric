@@ -3,123 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MODA FEBRIC | The Future of Elegance</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@100;200;300&display=swap" rel="stylesheet">
+    <title>MODA FEBRIC | The New Era</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
     <style>
-        :root { --gold: #c5a059; --black: #050505; --white: #ffffff; --soft-gray: #1a1a1a; }
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { background-color: var(--black); color: var(--white); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        :root { --main-bg: #000000; --accent: #ffffff; --glass: rgba(255, 255, 255, 0.05); }
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+        body { background: var(--main-bg); color: var(--accent); font-family: 'Syncopate', sans-serif; overflow-x: hidden; }
 
-        /* Lüks Yükleme Ekranı */
-        #preloader { position: fixed; width: 100%; height: 100vh; background: var(--black); display: flex; align-items: center; justify-content: center; z-index: 9999; animation: fadeOut 1.5s ease 2.5s forwards; }
-        .loader-logo { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; letter-spacing: 20px; animation: pulse 2s infinite; }
+        /* Modern Cam Menü */
+        nav { position: fixed; top: 0; width: 100%; padding: 25px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid var(--glass); }
+        .logo { font-size: 1.2rem; letter-spacing: 10px; font-weight: 700; }
+        .nav-links a { color: var(--accent); text-decoration: none; font-size: 10px; letter-spacing: 3px; margin-left: 30px; opacity: 0.5; transition: 0.5s; }
+        .nav-links a:hover { opacity: 1; text-shadow: 0 0 10px #fff; }
 
-        /* Navigasyon */
-        nav { position: fixed; top: 0; width: 100%; padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; mix-blend-mode: difference; }
-        .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; letter-spacing: 10px; font-weight: 300; }
-        .nav-links { display: flex; gap: 40px; }
-        .nav-links a { color: var(--white); text-decoration: none; font-size: 0.6rem; letter-spacing: 4px; opacity: 0.6; transition: 0.5s; }
-        .nav-links a:hover { opacity: 1; color: var(--gold); }
+        /* Agresif Hero Bölümü */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
+        .hero-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; filter: grayscale(1); }
+        .hero-title { font-size: 12vw; line-height: 0.8; text-transform: uppercase; z-index: 1; pointer-events: none; text-align: center; }
+        .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; margin-top: 20px; z-index: 1; letter-spacing: 5px; opacity: 0.8; }
 
-        /* HERO SECTION */
-        header { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1539109132364-347751c18942?auto=format&fit=crop&q=80&w=2000'); background-size: cover; background-position: center; transform: scale(1.1); animation: zoomOut 10s infinite alternate; }
-        .hero-text { position: relative; text-align: center; z-index: 1; }
-        .hero-text h1 { font-family: 'Cormorant Garamond', serif; font-size: 6rem; font-weight: 200; letter-spacing: 40px; text-transform: uppercase; margin-bottom: 20px; animation: fadeInUp 2.5s ease; }
-        .hero-text p { font-size: 0.8rem; letter-spacing: 15px; opacity: 0.7; margin-bottom: 60px; }
-        .explore-btn { padding: 20px 60px; border: 1px solid rgba(255,255,255,0.3); color: white; text-decoration: none; font-size: 0.6rem; letter-spacing: 5px; transition: 0.8s; }
-        .explore-btn:hover { background: white; color: black; border-color: white; }
+        /* Yatay Kaydırma Koleksiyonu */
+        .scroller { padding: 100px 0; display: flex; gap: 50px; overflow-x: auto; padding-left: 50px; scrollbar-width: none; }
+        .scroller::-webkit-scrollbar { display: none; }
+        .card { min-width: 400px; height: 600px; background: var(--glass); position: relative; transition: 0.8s ease; border: 1px solid var(--glass); }
+        .card:hover { transform: translateY(-20px); border-color: rgba(255,255,255,0.3); }
+        .card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; filter: contrast(1.2); }
+        .card-label { position: absolute; bottom: 20px; left: 20px; font-size: 12px; letter-spacing: 5px; }
 
-        /* KOLEKSİYON BÖLÜMÜ (Upuzun Akış) */
-        .section { padding: 150px 10%; background: white; color: black; }
-        .section-header { text-align: center; margin-bottom: 120px; }
-        .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; letter-spacing: 15px; font-weight: 300; }
+        /* Büyük Vizyon Yazısı */
+        .vision-section { padding: 200px 50px; text-align: center; border-top: 1px solid var(--glass); }
+        .vision-text { font-size: 3rem; font-family: 'Playfair Display', serif; max-width: 900px; margin: 0 auto; line-height: 1.4; opacity: 0.9; }
+
+        footer { padding: 50px; border-top: 1px solid var(--glass); display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 2px; opacity: 0.4; }
         
-        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 100px; }
-        .card { position: relative; overflow: hidden; }
-        .card img { width: 100%; height: 80vh; object-fit: cover; filter: grayscale(100%); transition: 1.5s ease; }
-        .card:hover img { filter: grayscale(0%); transform: scale(1.05); }
-        .card-info { margin-top: 30px; text-align: center; }
-        .card-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; letter-spacing: 5px; }
-        .card-info p { font-size: 0.6rem; letter-spacing: 3px; color: #888; margin-top: 10px; }
-
-        /* ANALİZ & VİZYON (Bilinçaltı Metni) */
-        .vision { padding: 200px 20%; text-align: center; background: var(--black); color: white; }
-        .vision p { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; line-height: 1.6; font-style: italic; font-weight: 200; opacity: 0.9; }
-
-        /* FOOTER */
-        footer { padding: 100px 50px; background: #000; border-top: 1px solid #111; text-align: center; }
-        .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 3rem; letter-spacing: 25px; opacity: 0.8; margin-bottom: 50px; }
-        .copyright { font-size: 0.5rem; letter-spacing: 4px; opacity: 0.3; }
-
-        /* ANİMASYONLAR */
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
-        @keyframes pulse { 0% { opacity: 0.2; } 50% { opacity: 1; } 100% { opacity: 0.2; } }
-        @keyframes zoomOut { from { transform: scale(1.2); } to { transform: scale(1); } }
-
         @media (max-width: 768px) {
-            .hero-text h1 { font-size: 2.5rem; letter-spacing: 15px; }
-            .grid-container { grid-template-columns: 1fr; }
-            nav { padding: 30px; }
+            .hero-title { font-size: 18vw; }
+            .card { min-width: 300px; height: 450px; }
         }
     </style>
 </head>
 <body>
 
-    <div id="preloader"><div class="loader-logo">MODA FEBRIC</div></div>
-
     <nav>
-        <div class="logo">MF</div>
+        <div class="logo">MODAFEBRIC</div>
         <div class="nav-links">
-            <a href="#">COLLECTION</a>
-            <a href="#">THE ATELIER</a>
-            <a href="#">JOURNAL</a>
+            <a href="#">SHOP</a>
+            <a href="#">ARCHIVE</a>
+            <a href="#">STORY</a>
         </div>
     </nav>
 
-    <header>
-        <div class="hero-bg"></div>
-        <div class="hero-text">
-            <p>REDEFINING LUXURY</p>
-            <h1>MODA FEBRIC</h1>
-            <a href="#explore" class="explore-btn">VIEW ARCHIVE</a>
-        </div>
-    </header>
+    <section class="hero">
+        <img class="hero-video-bg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=2000" alt="Background">
+        <h1 class="hero-title">PURE<br>ELITE</h1>
+        <p class="hero-sub">The 2026 Consciousness</p>
+    </section>
 
-    <section id="explore" class="section">
-        <div class="section-header">
-            <h2>L'ÉLÉGANCE</h2>
-            <p style="letter-spacing: 5px; font-size: 0.7rem; margin-top: 20px; opacity: 0.5;">SPRING / SUMMER 2026</p>
+    <section class="scroller">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1539109132364-347751c18942?auto=format&fit=crop&q=80&w=1000" alt="Couture">
+            <div class="card-label">01 // COUTURE</div>
         </div>
-        
-        <div class="grid-container">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000" alt="Silk">
-                <div class="card-info"><h3>SILK CORE</h3><p>PURE TEXTURE</p></div>
-            </div>
-            <div class="card" style="margin-top: 100px;">
-                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1000" alt="Couture">
-                <div class="card-info"><h3>MINIMALISM</h3><p>DEFINED LINES</p></div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&q=80&w=1000" alt="Evening">
-                <div class="card-info"><h3>EVENING GLOW</h3><p>SOPHISTICATED LIGHT</p></div>
-            </div>
-            <div class="card" style="margin-top: 100px;">
-                <img src="https://images.unsplash.com/photo-1539109132364-347751c18942?auto=format&fit=crop&q=80&w=1000" alt="Fabric">
-                <div class="card-info"><h3>TIMELESS</h3><p>ETERNAL FABRIC</p></div>
-            </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1000" alt="Fabric">
+            <div class="card-label">02 // TEXTURE</div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000" alt="Minimal">
+            <div class="card-label">03 // MINIMAL</div>
         </div>
     </section>
 
-    <section class="vision">
-        <p>"Fashion is not just about clothes, it's about the consciousness of elegance that transcends time."</p>
+    <section class="vision-section">
+        <p class="vision-text">"True fashion is the silent language of a powerful soul. We don't just create clothes; we define the aura of the modern era."</p>
     </section>
 
     <footer>
-        <div class="f-logo">MODA FEBRIC</div>
-        <p class="copyright">© 2026 MODA FEBRIC GLOBAL HOLDINGS. ALL RIGHTS RESERVED.</p>
+        <div>© MODA FEBRIC GLOBAL HOLDINGS</div>
+        <div>INSTAGRAM / TWITTER / WHATSAPP</div>
     </footer>
 
 </body>
